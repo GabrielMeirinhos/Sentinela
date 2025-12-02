@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinela - MQTT Dashboard</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/paho-mqtt@1.1.0/paho-mqtt.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>📡 MQTT Dashboard</h1>
+    <nav>
+      <a href="/backend.html" class="btn-outline">Gráficos</a>
+      <a href="/" class="btn-secondary" onclick="logout()">Sair</a>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <div class="status-card">
+      <h2>Status MQTT</h2>
+      <div class="status-display">
+        <span id="connectionStatus" class="status disconnected">Desconectado</span>
+      </div>
+      <div class="btn-group">
+        <button id="connectBtn" class="btn-primary">Conectar</button>
+        <button id="disconnectBtn" class="btn-secondary">Desconectar</button>
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-card" id="rmsCard">
+        <h3>sistema/rms</h3>
+        <div class="metric-value" id="rmsValue">--</div>
+        <div class="metric-time" id="rmsTime">--</div>
+      </div>
+      <div class="metric-card" id="latenciaCard">
+        <h3>sistema/latencia</h3>
+        <div class="metric-value" id="latenciaValue">--</div>
+        <div class="metric-time" id="latenciaTime">--</div>
+      </div>
+      <div class="metric-card" id="alertaCard">
+        <h3>sistema/alerta</h3>
+        <div class="metric-value" id="alertaValue">--</div>
+        <div class="metric-time" id="alertaTime">--</div>
+      </div>
+    </div>
+
+    <div class="log-card">
+      <h2>Log de Mensagens</h2>
+      <div id="logContainer" class="log-container"></div>
+      <button id="clearLog" class="btn-secondary small">Limpar</button>
+    </div>
+  </main>
+
+  <script src="/mqtt.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>

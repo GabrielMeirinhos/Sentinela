@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinela - Backend Gráficos</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>📊 Backend Analytics</h1>
+    <nav>
+      <a href="/mqtt.html" class="btn-outline">MQTT</a>
+      <a href="/" class="btn-secondary" onclick="logout()">Sair</a>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <div class="controls">
+      <button id="refreshData" class="btn-primary">Atualizar</button>
+      <button id="fetchRMS" class="btn-outline">RMS (Evento 0)</button>
+      <button id="fetchMS" class="btn-outline">MS de Rede (Evento 1)</button>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>RMS de energia (Evento 0)</h3>
+        <canvas id="rmsChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h3>MS de rede (Evento 1)</h3>
+        <canvas id="msChart"></canvas>
+      </div>
+    </div>
+
+    <div class="status-info">
+      <p>Última atualização: <span id="lastUpdate">--</span></p>
+    </div>
+  </main>
+
+  <script src="/backend.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js');
+    }
+  </script>
+</body>
+</html>
